@@ -1,0 +1,16 @@
+com/hackerrank/productcatalog/util/MapToJsonConverter$1.class
+com/hackerrank/productcatalog/Application.class
+com/hackerrank/productcatalog/dto/ErrorDTO.class
+com/hackerrank/productcatalog/exception/BusinessException.class
+com/hackerrank/productcatalog/config/DataLoader.class
+com/hackerrank/productcatalog/config/OpenApiConfig.class
+com/hackerrank/productcatalog/exception/GlobalExceptionHandler.class
+com/hackerrank/productcatalog/dto/ProductResponseDTO.class
+com/hackerrank/productcatalog/controller/ProductController.class
+com/hackerrank/productcatalog/model/Product.class
+com/hackerrank/productcatalog/repository/ProductRepository.class
+com/hackerrank/productcatalog/config/ETagConfig.class
+com/hackerrank/productcatalog/exception/ProductNotFoundException.class
+com/hackerrank/productcatalog/util/MapToJsonConverter.class
+com/hackerrank/productcatalog/service/ProductService.class
+com/hackerrank/productcatalog/controller/StatusController.class

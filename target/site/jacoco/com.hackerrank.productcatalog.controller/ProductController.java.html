@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">product-catalog-service</a> &gt; <a href="index.source.html" class="el_package">com.hackerrank.productcatalog.controller</a> &gt; <span class="el_source">ProductController.java</span></div><h1>ProductController.java</h1><pre class="source lang-java linenums">package com.hackerrank.productcatalog.controller;
+
+import java.util.List;
+
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.hackerrank.productcatalog.dto.ErrorDTO;
+import com.hackerrank.productcatalog.dto.ProductResponseDTO;
+import com.hackerrank.productcatalog.service.ProductService;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+import org.springframework.lang.NonNull;
+import lombok.extern.slf4j.Slf4j;
+
+<span class="fc" id="L28">@Slf4j</span>
+@RestController
+@RequestMapping(&quot;/products&quot;)
+@Tag(name = &quot;Products&quot;, description = &quot;Product catalog API - Search and compare products&quot;)
+public class ProductController {
+
+        private final ProductService productService;
+
+<span class="fc" id="L36">        public ProductController(ProductService productService) {</span>
+<span class="fc" id="L37">                this.productService = productService;</span>
+<span class="fc" id="L38">        }</span>
+
+        @Operation(summary = &quot;Get products&quot;, description = &quot;Retrieve all products or filter by specific product IDs. If no IDs are provided, returns all products in the catalog.&quot;)
+        @ApiResponses(value = {
+                        @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully retrieved products&quot;, content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ProductResponseDTO.class)))
+        })
+        @GetMapping
+        public List&lt;ProductResponseDTO&gt; getProducts(
+                        @Parameter(description = &quot;Optional list of product IDs to filter. If not provided, returns all products.&quot;, example = &quot;1,2,3&quot;) @RequestParam(required = false) List&lt;Long&gt; id) {
+<span class="fc" id="L47">                log.info(&quot;Received request to get products. Filter IDs: {}&quot;,</span>
+<span class="pc bpc" id="L48" title="3 of 4 branches missed.">                                id == null || id.isEmpty() ? &quot;none (all products)&quot; : id);</span>
+<span class="fc" id="L49">                return productService.getProducts(id);</span>
+        }
+
+        @Operation(summary = &quot;Get product by ID&quot;, description = &quot;Retrieve detailed information about a specific product by its unique identifier.&quot;)
+        @ApiResponses(value = {
+                        @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully retrieved the product&quot;, content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ProductResponseDTO.class))),
+                        @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Product not found&quot;, content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ErrorDTO.class), examples = @ExampleObject(name = &quot;Product not found&quot;, value = &quot;&quot;&quot;
+                                        {
+                                          &quot;type&quot;: &quot;/errors/not-found&quot;,
+                                          &quot;title&quot;: &quot;Not Found&quot;,
+                                          &quot;status&quot;: 404,
+                                          &quot;detail&quot;: &quot;Product with id 999 not found&quot;,
+                                          &quot;instance&quot;: &quot;/products/999&quot;,
+                                          &quot;timestamp&quot;: &quot;2025-12-22T23:14:49.771Z&quot;,
+                                          &quot;errors&quot;: null
+                                        }
+                                        &quot;&quot;&quot;))),
+                        @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Invalid product ID format&quot;, content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ErrorDTO.class), examples = @ExampleObject(name = &quot;Invalid ID format&quot;, value = &quot;&quot;&quot;
+                                        {
+                                          &quot;type&quot;: &quot;/errors/bad-request&quot;,
+                                          &quot;title&quot;: &quot;Bad Request&quot;,
+                                          &quot;status&quot;: 400,
+                                          &quot;detail&quot;: &quot;Invalid type&quot;,
+                                          &quot;instance&quot;: &quot;/products/abc&quot;,
+                                          &quot;timestamp&quot;: &quot;2025-12-22T23:14:49.771Z&quot;,
+                                          &quot;errors&quot;: null
+                                        }
+                                        &quot;&quot;&quot;)))
+        })
+        @GetMapping(&quot;/{id}&quot;)
+        public ProductResponseDTO getProductById(
+                        @Parameter(description = &quot;Unique identifier of the product&quot;, required = true, example = &quot;1&quot;) @PathVariable @NonNull Long id) {
+<span class="fc" id="L81">                log.info(&quot;Received request to get product with id: {}&quot;, id);</span>
+<span class="fc" id="L82">                return productService.getProductById(id);</span>
+        }
+
+        @Operation(summary = &quot;Compare products&quot;, description = &quot;Retrieve multiple products for comparison. If no IDs are provided, returns all products. Useful for side-by-side product comparison.&quot;)
+        @ApiResponses(value = {
+                        @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully retrieved products for comparison&quot;, content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ProductResponseDTO.class)))
+        })
+        @GetMapping(&quot;/compare&quot;)
+        public List&lt;ProductResponseDTO&gt; compareProducts(
+                        @Parameter(description = &quot;List of product IDs to compare. If not provided, returns all products.&quot;, example = &quot;1,2,3&quot;) @RequestParam(required = false) List&lt;Long&gt; id) {
+<span class="fc" id="L92">                log.info(&quot;Received request to compare products with ids: {}&quot;, id);</span>
+<span class="fc" id="L93">                return productService.compareProducts(id);</span>
+        }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

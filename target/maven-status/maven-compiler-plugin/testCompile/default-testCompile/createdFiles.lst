@@ -1,0 +1,4 @@
+com/hackerrank/productcatalog/fixtures/ProductFixtures.class
+com/hackerrank/productcatalog/service/ProductServiceTest.class
+com/hackerrank/productcatalog/controller/ProductControllerTest.class
+com/hackerrank/productcatalog/controller/StatusControllerTest.class

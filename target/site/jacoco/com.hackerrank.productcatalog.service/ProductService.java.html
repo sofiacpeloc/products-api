@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">product-catalog-service</a> &gt; <a href="index.source.html" class="el_package">com.hackerrank.productcatalog.service</a> &gt; <span class="el_source">ProductService.java</span></div><h1>ProductService.java</h1><pre class="source lang-java linenums">package com.hackerrank.productcatalog.service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import com.hackerrank.productcatalog.dto.ProductResponseDTO;
+import com.hackerrank.productcatalog.model.Product;
+import com.hackerrank.productcatalog.repository.ProductRepository;
+import com.hackerrank.productcatalog.exception.ProductNotFoundException;
+import org.springframework.lang.NonNull;
+import org.springframework.stereotype.Service;
+import java.util.Optional;
+import lombok.extern.slf4j.Slf4j;
+
+<span class="fc" id="L15">@Slf4j</span>
+@Service
+public class ProductService {
+
+    private final ProductRepository productRepository;
+
+<span class="fc" id="L21">    public ProductService(ProductRepository productRepository) {</span>
+<span class="fc" id="L22">        this.productRepository = productRepository;</span>
+<span class="fc" id="L23">    }</span>
+
+    public List&lt;ProductResponseDTO&gt; getProducts(List&lt;Long&gt; id) {
+<span class="pc bpc" id="L26" title="1 of 4 branches missed.">        List&lt;Product&gt; products = (id != null &amp;&amp; !id.isEmpty())</span>
+<span class="fc" id="L27">                ? productRepository.findAllById(id)</span>
+<span class="fc" id="L28">                : productRepository.findAll();</span>
+
+<span class="fc" id="L30">        log.debug(&quot;Products found: {}&quot;, products.size());</span>
+<span class="fc" id="L31">        return products.stream().map(this::mapToDTO).collect(Collectors.toList());</span>
+    }
+
+    public ProductResponseDTO getProductById(@NonNull Long id) {
+<span class="fc" id="L35">        Optional&lt;Product&gt; products = productRepository.findById(id);</span>
+
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        if (products.isEmpty()) {</span>
+<span class="fc" id="L38">            throw new ProductNotFoundException(id);</span>
+        }
+
+<span class="fc" id="L41">        log.debug(&quot;Product found with id: {}&quot;, id);</span>
+<span class="fc" id="L42">        return mapToDTO(products.get());</span>
+    }
+
+    public List&lt;ProductResponseDTO&gt; compareProducts(List&lt;Long&gt; id) {
+<span class="pc bpc" id="L46" title="1 of 4 branches missed.">        List&lt;Product&gt; products = (id != null &amp;&amp; !id.isEmpty())</span>
+<span class="fc" id="L47">                ? productRepository.findAllById(id)</span>
+<span class="fc" id="L48">                : productRepository.findAll();</span>
+
+<span class="fc" id="L50">        log.debug(&quot;Products found for comparison: {}&quot;, id);</span>
+<span class="fc" id="L51">        return products.stream().map(this::mapToDTO).collect(Collectors.toList());</span>
+    }
+
+    private ProductResponseDTO mapToDTO(Product product) {
+<span class="fc" id="L55">        ProductResponseDTO dto = new ProductResponseDTO();</span>
+<span class="fc" id="L56">        dto.setId(product.getId());</span>
+<span class="fc" id="L57">        dto.setName(product.getName());</span>
+<span class="fc" id="L58">        dto.setPrice(product.getPrice());</span>
+<span class="fc" id="L59">        dto.setDescription(product.getDescription());</span>
+<span class="fc" id="L60">        dto.setImageUrl(product.getImageUrl());</span>
+<span class="fc" id="L61">        dto.setRating(product.getRating());</span>
+<span class="fc" id="L62">        dto.setSpecifications(product.getSpecifications());</span>
+<span class="fc" id="L63">        return dto;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

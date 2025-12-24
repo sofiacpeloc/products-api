@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductResponseDTO.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">product-catalog-service</a> &gt; <a href="index.source.html" class="el_package">com.hackerrank.productcatalog.dto</a> &gt; <span class="el_source">ProductResponseDTO.java</span></div><h1>ProductResponseDTO.java</h1><pre class="source lang-java linenums">package com.hackerrank.productcatalog.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.math.BigDecimal;
+import java.util.Map;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+
+<span class="pc bpc" id="L12" title="55 of 62 branches missed.">@Data</span>
+<span class="fc" id="L13">@NoArgsConstructor</span>
+<span class="nc" id="L14">@AllArgsConstructor</span>
+@Schema(description = &quot;Product data transfer object&quot;)
+public class ProductResponseDTO {
+
+    @Schema(description = &quot;Unique identifier of the product&quot;, example = &quot;1&quot;, accessMode = Schema.AccessMode.READ_ONLY)
+<span class="fc" id="L19">    private Long id;</span>
+
+    @Schema(description = &quot;Name of the product&quot;, example = &quot;Product Name&quot;, accessMode = Schema.AccessMode.READ_ONLY)
+<span class="fc" id="L22">    private String name;</span>
+
+    @Schema(description = &quot;URL of the product image&quot;, example = &quot;https://example.com/product-image.jpg&quot;, accessMode = Schema.AccessMode.READ_ONLY)
+<span class="fc" id="L25">    private String imageUrl;</span>
+
+    @Schema(description = &quot;Price of the product&quot;, example = &quot;19.99&quot;, accessMode = Schema.AccessMode.READ_ONLY)
+<span class="fc" id="L28">    private BigDecimal price;</span>
+
+    @Schema(description = &quot;Rating of the product&quot;, example = &quot;4.5&quot;, accessMode = Schema.AccessMode.READ_ONLY)
+<span class="fc" id="L31">    private Double rating;</span>
+
+    @Schema(description = &quot;Description of the product&quot;, example = &quot;Product description&quot;, accessMode = Schema.AccessMode.READ_ONLY)
+<span class="fc" id="L34">    private String description;</span>
+
+    @Schema(description = &quot;Specifications of the product&quot;, example = &quot;Product specifications&quot;, accessMode = Schema.AccessMode.READ_ONLY)
+<span class="fc" id="L37">    private Map&lt;String, Object&gt; specifications;</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
